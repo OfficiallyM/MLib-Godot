@@ -44,6 +44,7 @@ A page is built once, when it is first opened. After that, widgets follow their 
 | `.opened_by(action, label, key)` | The key that opens and closes it. |
 | `.only_when(function)` | It can only be open while the function returns true, for example to keep it off the main menu. |
 | `.slides_from(SIDE_RIGHT)` | Where it comes from. The left if you don't say. |
+| `.pauses_game()` | Pauses the game while it is open, except in multiplayer. |
 | `.title_button(text, action)` | A small button in the title bar, on every page. |
 | `.footer(left, right)` | Small text along the bottom, like the version and who made it. |
 | `.page(title, build)` | Adds a page with a button in the sidebar. An icon for it can go last. |

@@ -29,6 +29,8 @@ var _slides_from := SIDE_LEFT
 var _tween: Tween
 # From only_when(). Always allowed without it.
 var _condition: Callable
+# From pauses_game().
+var _pauses_game := false
 # From the mouse to what is being dragged, while something is.
 var _grab: Variant
 
@@ -143,6 +145,16 @@ func opened_by(action_name: StringName, label: String, key: Key) -> MWindow:
 func only_when(condition: Callable) -> MWindow:
 	_condition = condition
 	return self
+
+
+## Pauses the game while it is open, except in multiplayer.
+func pauses_game() -> MWindow:
+	_pauses_game = true
+	return self
+
+
+func is_pausing() -> bool:
+	return _is_open and _pauses_game
 
 
 func can_open() -> bool:

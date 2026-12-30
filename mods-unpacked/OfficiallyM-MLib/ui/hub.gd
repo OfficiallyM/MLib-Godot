@@ -37,6 +37,8 @@ var _tip: Label
 var _tip_for: Control
 var _tip_wait := 0.0
 var _has_blocked_hotkeys := false
+# Whether the game is paused because of a window. It can also be the game's own menu.
+var _has_paused := false
 
 
 static func create() -> void:
@@ -84,6 +86,9 @@ func _ready() -> void:
 
 func add_window(window: MWindow) -> void:
 	_windows.add_child(window)
+	# Right away, because the game's menu can open right after a window closes.
+	window.opened.connect(_update_pause)
+	window.closed.connect(_update_pause)
 
 
 func add_hud(hud: Control) -> void:
@@ -217,6 +222,8 @@ func _process(delta: float) -> void:
 	for window: MWindow in _windows.get_children():
 		if window.is_open() and not window.can_open():
 			window.close()
+	# Loading a save unpauses the game.
+	_update_pause()
 	_update_hotkeys()
 	_update_tip(delta)
 
@@ -260,6 +267,24 @@ func _input(event: InputEvent) -> void:
 			other.toggle()
 			get_viewport().set_input_as_handled()
 			return
+
+
+func _update_pause() -> void:
+	var should_pause := _can_pause() and _windows.get_children().any(func(window: MWindow) -> bool: return window.is_pausing())
+	if should_pause and not get_tree().paused:
+		get_tree().paused = true
+		_has_paused = true
+	elif not should_pause and _has_paused:
+		_has_paused = false
+		# The game's menu leaves it to whoever paused first, so it could be open now without having paused.
+		if not _is_paused():
+			get_tree().paused = false
+
+
+# The others would go on without this player.
+func _can_pause() -> bool:
+	var net := get_node_or_null(^"/root/Net")
+	return net == null or not net.is_online()
 
 
 # The game's own developer panel closes the pause menu too when its key is pressed there.
