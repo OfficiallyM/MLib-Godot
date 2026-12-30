@@ -1,0 +1,15 @@
+{
+	"name": "MLibDemo",
+	"namespace": "OfficiallyM",
+	"version_number": "1.0.0",
+	"description": "Shows everything that the MLib UI library can do. Press F10 to open it.",
+	"website_url": "",
+	"dependencies": ["OfficiallyM-MLib"],
+	"extra": {
+		"godot": {
+			"authors": ["M-"],
+			"compatible_mod_loader_version": ["1.0.0"],
+			"compatible_game_version": ["2026.12.27"]
+		}
+	}
+}

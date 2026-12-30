@@ -1,0 +1,15 @@
+{
+	"name": "MLib",
+	"namespace": "OfficiallyM",
+	"version_number": "1.0.0",
+	"description": "UI library for mods. It does nothing on its own, but other mods need it.",
+	"website_url": "",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": ["M-"],
+			"compatible_mod_loader_version": ["1.0.0"],
+			"compatible_game_version": ["2026.12.27"]
+		}
+	}
+}
