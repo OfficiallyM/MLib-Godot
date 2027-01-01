@@ -2,6 +2,7 @@ extends Node
 
 # Holds everything the library has on screen, and decides which of it gets the mouse and the keys.
 
+const Hotkey := preload("res://mods-unpacked/OfficiallyM-MLib/ui/hotkey.gd")
 const Icons := preload("res://mods-unpacked/OfficiallyM-MLib/ui/icons.gd")
 const MButton := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/button.gd")
 const MWindow := preload("res://mods-unpacked/OfficiallyM-MLib/ui/window.gd")
@@ -29,6 +30,8 @@ var _overlay: Control
 var _huds_layer: CanvasLayer
 var _huds: Control
 var _notices: VBoxContainer
+
+var _hotkeys: Array[Hotkey] = []
 
 var _popover: Control
 var _popover_anchor: Control
@@ -93,6 +96,10 @@ func add_window(window: MWindow) -> void:
 
 func add_hud(hud: Control) -> void:
 	_huds.add_child(hud)
+
+
+func add_hotkey(hotkey: Hotkey) -> void:
+	_hotkeys.append(hotkey)
 
 
 ## The size of the screen in UI units.
@@ -265,6 +272,15 @@ func _input(event: InputEvent) -> void:
 		if _is_key_of(other, event):
 			close_popover()
 			other.toggle()
+			get_viewport().set_input_as_handled()
+			return
+
+	# These are for the world. The chat is the game's, and typing in it shouldn't press them either.
+	var focused := get_viewport().gui_get_focus_owner()
+	if window or _popover or focused is LineEdit or focused is TextEdit:
+		return
+	for hotkey in _hotkeys:
+		if hotkey.try_press(event):
 			get_viewport().set_input_as_handled()
 			return
 

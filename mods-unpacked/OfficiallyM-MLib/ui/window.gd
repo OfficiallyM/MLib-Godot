@@ -6,6 +6,7 @@ signal closed
 # Itself, so that chained calls have a type.
 const MWindow := preload("res://mods-unpacked/OfficiallyM-MLib/ui/window.gd")
 
+const Hotkey := preload("res://mods-unpacked/OfficiallyM-MLib/ui/hotkey.gd")
 const Icons := preload("res://mods-unpacked/OfficiallyM-MLib/ui/icons.gd")
 const MButton := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/button.gd")
 const Page := preload("res://mods-unpacked/OfficiallyM-MLib/ui/page.gd")
@@ -129,15 +130,7 @@ func content(build: Callable) -> Page:
 ## The key that opens and closes it. It has its own name in the game's controls, where the player can change the key.
 func opened_by(action_name: StringName, label: String, key: Key) -> MWindow:
 	action = action_name
-	if not InputMap.has_action(action):
-		var event := InputEventKey.new()
-		event.physical_keycode = key
-		InputMap.add_action(action)
-		InputMap.action_add_event(action, event)
-	var setup := "res://addons/alapok_core/input_setup.gd"
-	if ResourceLoader.exists(setup):
-		load(setup).set_label(action, label)
-		load(setup).set_category(action, "Mods")
+	Hotkey.register(action, label, key)
 	return self
 
 

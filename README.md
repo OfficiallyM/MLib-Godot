@@ -61,6 +61,7 @@ Pages have `.without_scroll()` (for a grid or panes), `.at_bottom()` (of the sid
 | `MLib.notify(title, message)` | Also `notify_success`, `notify_warning` and `notify_error`. |
 | `MLib.ask(title, message, button, action)` | A question. The action is only called on a yes. |
 | `MLib.hud(Control.PRESET_TOP_LEFT, build)` | A panel that is always there. Has `.visible_when(function)` and `.without_background()`. |
+| `MLib.hotkey(action, label, key, function)` | A key that does something in the world, which the player can change in the game's controls. Has `.only_when(function)`, and `.text()` for what the key is now. |
 | `MLib.add_icon(name, svg)` | Adds an icon. It should be white, and 24 by 24. |
 
 ## Text and pictures

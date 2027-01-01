@@ -3,6 +3,7 @@ extends RefCounted
 # What other mods use:
 #	const MLib := preload("res://mods-unpacked/OfficiallyM-MLib/mlib.gd")
 
+const Hotkey := preload("res://mods-unpacked/OfficiallyM-MLib/ui/hotkey.gd")
 const Hub := preload("res://mods-unpacked/OfficiallyM-MLib/ui/hub.gd")
 const Hud := preload("res://mods-unpacked/OfficiallyM-MLib/ui/hud.gd")
 const Icons := preload("res://mods-unpacked/OfficiallyM-MLib/ui/icons.gd")
@@ -24,6 +25,14 @@ static func window(title: String) -> MWindow:
 static func hud(corner: Control.LayoutPreset, build: Callable) -> Hud:
 	var made := Hud.new(corner, build)
 	Hub.instance.add_hud(made)
+	return made
+
+
+## A key that does something in the world. The player can change it in the game's controls. It does nothing while a window
+## or the game's menu is open, or while the player is typing.
+static func hotkey(action: StringName, label: String, key: Key, pressed: Callable) -> Hotkey:
+	var made := Hotkey.new(action, label, key, pressed)
+	Hub.instance.add_hotkey(made)
 	return made
 
 
