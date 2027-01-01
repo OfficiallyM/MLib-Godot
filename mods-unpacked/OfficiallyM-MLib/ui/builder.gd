@@ -12,8 +12,10 @@ const Watcher := preload("res://mods-unpacked/OfficiallyM-MLib/ui/watcher.gd")
 
 const Bar := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/bar.gd")
 const Choice := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/choice.gd")
+const ColorChoice := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/color_choice.gd")
 const ColorPick := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/color_pick.gd")
 const Dropdown := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/dropdown.gd")
+const FitScroll := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/fit_scroll.gd")
 const Grid := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/grid.gd")
 const MButton := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/button.gd")
 const NumberField := preload("res://mods-unpacked/OfficiallyM-MLib/ui/widgets/number.gd")
@@ -172,6 +174,12 @@ func color(text: String, target: Variant, property: String) -> ColorPick:
 	return add(ColorPick.new(text, Binding.new(target, property), Ui._make))
 
 
+## Colours to pick from, and one to mix. The others are choices that aren't a colour, like {"Random": "random"}. They are
+## given in the same way as the options of dropdown().
+func color_choice(text: String, target: Variant, property: String, colors: Array, others: Variant = {}) -> ColorChoice:
+	return add(ColorChoice.new(text, Binding.new(target, property), Ui._make, colors, others))
+
+
 ## Works with Vector2, Vector3 and Vector4.
 func vector(text: String, target: Variant, property: String) -> VectorField:
 	return add(VectorField.new(text, Binding.new(target, property)))
@@ -183,7 +191,7 @@ func progress(text: String, read: Callable) -> Bar:
 
 
 ## Tiles to pick from, with a search box. Each item is a dictionary with "text", and optionally "icon" (a texture),
-## "tip", "words" (more text to find it by) and "value". The action gets the value, or the whole item without one.
+## "tip", "words" (more text to find it by), "value" and "has_options" (for with_options()). The action gets the value, or the whole item without one.
 func grid(items: Array, action: Callable) -> Grid:
 	return add(Grid.new(items, action))
 
@@ -244,6 +252,14 @@ func panel(title := "") -> Ui:
 func scroll() -> Ui:
 	var column := make_scroll()
 	add(column.get_meta(&"scroll"))
+	return _make(column)
+
+
+## A panel that is as high as what is in it, up to a part of the height of the page. After that it scrolls.
+func fit_scroll(most := 0.5) -> Ui:
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add(FitScroll.new(column, most))
 	return _make(column)
 
 

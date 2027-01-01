@@ -11,6 +11,8 @@ var gear := 1
 var fluid := "Diesel"
 var top_speed := 120.0
 var paint := Color("802699")
+# A colour, or the name of another choice.
+var roof: Variant = "same"
 var glass := Color(0.2, 0.4, 0.6, 0.5)
 
 
@@ -25,4 +27,6 @@ func build(ui: MLib.Ui) -> void:
 	ui.header("Colours")
 	ui.color("Paint", self, "paint").resets_to(Color("802699"))
 	ui.color("Glass, which can be see-through", self, "glass").with_alpha()
+	ui.color_choice("Roof", self, "roof", [Color("e8241f"), Color("e6d126"), Color("00b002"), Color("2976db")], {"Same": "same", "Random": "random"}) \
+		.names(["Red", "Yellow", "Green", "Blue"])
 	ui.slider("Only the red part of the paint", self, "paint:r", 0, 1).percent()

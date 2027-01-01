@@ -92,6 +92,7 @@ These take a name, the object (or dictionary) that has the value, and what the v
 | `choice(name, target, property, options)` | Wraps onto more lines when there is not enough room |
 | `dropdown(name, target, property, options)` | |
 | `color(name, target, property)` | `.with_alpha()` |
+| `color_choice(name, target, property, colours, others)` | Colours next to each other, and one to mix. The others are choices that aren't a colour, like `{"Random": "random"}`. `.names(names)`, `.without_custom()` |
 | `vector(name, target, property)` | For Vector2, Vector3 and Vector4. |
 
 Options are an array of names, or a dictionary of names and values. An enum works too.
@@ -111,6 +112,7 @@ These return another `ui` to add things to.
 | `panes([1, 2])` | An array with a `ui` for each part, as high as the page. For a page `.without_scroll()`. |
 | `panel(title)` | A group of things, set apart by a line. |
 | `scroll()` | A part that scrolls. |
+| `fit_scroll(most)` | As high as what is in it, and only scrolls when that is more than a part of the page, like `0.5`. |
 | `fold(title, is_open)` | A part that opens and closes. |
 
 And without another `ui`:
@@ -119,8 +121,12 @@ And without another `ui`:
 |---|---|
 | `tabs({"Engine": build_engine, "Wheels": build_wheels})` | |
 | `section(build)` | A part to build again with `.rebuild()`, or by itself with `.rebuild_when(function)` when what the function returns has changed. |
-| `grid(items, action)` | Tiles with a search box. `.placeholder(text)`, `.tile_size(width, height)`, `.set_items(items)` |
+| `grid(items, action)` | Tiles with a search box. `.placeholder(text)`, `.tile_size(width, height)`, `.set_items(items)`, `.with_options(action, is_changed)`, `.search_with(function)` |
 | `space()`, `divider()` | |
 | `add(control)` | Any Godot control. |
 
 Items of a grid are dictionaries with `text`, and if you want `icon` (a texture), `tip`, `words` (more to find it by) and `value` (what the action gets).
+
+`.with_options(action, is_changed)` puts a gear on the items that have `has_options`. The action is called for the gear and for a right click, and the gear lights up while `is_changed` returns true for the item. Call `.update_gears()` when that may have changed.
+
+`.search_with(function)` replaces the search. The function gets the text and returns the numbers of the items to show, best one first.
